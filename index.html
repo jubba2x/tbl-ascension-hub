@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TBL Member Ascension Hub | Built for The Business Lounge</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --bg: #0B0B0F;
+    --surface: #13131A;
+    --border: #1E1E2E;
+    --accent: #7B61FF;
+    --accent-glow: rgba(123,97,255,0.15);
+    --teal: #00C2A8;
+    --teal-glow: rgba(0,194,168,0.08);
+    --muted: #6B7280;
+    --mid: #9CA3AF;
+    --text: #F0F0F5;
+    --amber: #F59E0B;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .display { font-family: 'Montserrat', sans-serif; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 50;
+    border-bottom: 1px solid var(--border);
+    background: rgba(11,11,15,0.9);
+    backdrop-filter: blur(12px);
+  }
+  .nav-inner {
+    max-width: 960px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; }
+  .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  .nav-label { font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.15em; color:var(--mid); }
+  .nav-cta {
+    border: 1px solid var(--accent); border-radius: 999px;
+    padding: 6px 16px; font-family:'Montserrat',sans-serif;
+    font-size: 11px; font-weight: 600; color: var(--accent);
+    text-decoration: none; transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent); color: white; }
+
+  /* LAYOUT */
+  main { max-width: 960px; margin: 0 auto; padding: 112px 24px 96px; }
+  section { margin-bottom: 96px; }
+  .section-label {
+    font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700;
+    text-transform:uppercase; letter-spacing:0.2em; color:var(--accent);
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-family:'Montserrat',sans-serif; font-size:clamp(24px,4vw,32px);
+    font-weight:800; line-height:1.2; color:var(--text); margin-bottom:12px;
+  }
+  .lead { color:var(--mid); max-width:640px; line-height:1.7; margin-bottom:0; }
+
+  /* FADE IN ANIMATION */
+  .fade-in { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity:1; transform:translateY(0); }
+
+  /* HERO */
+  .hero { text-align:center; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--surface); border:1px solid var(--border); border-radius:999px;
+    padding:8px 16px; margin-bottom:24px;
+  }
+  .hero-badge-sub { font-size:12px; color:var(--mid); }
+  .hero-badge-name { font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700; color:var(--accent); }
+  h1 {
+    font-family:'Montserrat',sans-serif;
+    font-size:clamp(36px,6vw,64px); font-weight:900;
+    line-height:1.1; letter-spacing:-0.02em; margin-bottom:24px;
+  }
+  .accent-num { color:var(--accent); }
+  .hero-lead { font-size:18px; color:var(--mid); max-width:520px; margin:0 auto 32px; line-height:1.65; }
+  .hero-ctas { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn-primary {
+    background:var(--accent); color:white; border-radius:999px;
+    padding:12px 28px; font-family:'Montserrat',sans-serif; font-size:13px; font-weight:700;
+    text-decoration:none; box-shadow:0 8px 32px rgba(123,97,255,0.3);
+    transition:all 0.2s; display:inline-block;
+  }
+  .btn-primary:hover { background:#6B50EF; transform:translateY(-1px); }
+  .btn-secondary {
+    border:1px solid var(--border); color:var(--mid); border-radius:999px;
+    padding:12px 28px; font-family:'Montserrat',sans-serif; font-size:13px; font-weight:700;
+    text-decoration:none; transition:all 0.2s; display:inline-block;
+  }
+  .btn-secondary:hover { border-color:var(--accent); color:white; }
+
+  /* STATS GRID */
+  .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:32px; }
+  @media(max-width:600px){ .stats-grid{grid-template-columns:1fr;} }
+  .stat-card {
+    background:var(--surface); border:1px solid var(--border); border-radius:16px;
+    padding:24px;
+  }
+  .stat-card.accent-card { background:rgba(123,97,255,0.05); border-color:rgba(123,97,255,0.3); }
+  .stat-label { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.2em; color:var(--muted); margin-bottom:6px; }
+  .stat-card.accent-card .stat-label { color:var(--accent); }
+  .stat-value { font-family:'Montserrat',sans-serif; font-size:clamp(28px,5vw,40px); font-weight:900; color:var(--text); }
+  .stat-card.accent-card .stat-value { color:var(--accent); }
+  .stat-value.amber { color:var(--amber); }
+  .stat-sub { font-size:13px; color:var(--mid); margin-top:4px; }
+
+  /* ALERT BOX */
+  .alert {
+    margin-top:24px; border-radius:12px;
+    border:1px solid rgba(0,194,168,0.2); background:rgba(0,194,168,0.05);
+    padding:20px;
+  }
+  .alert p { font-size:14px; color:var(--mid); line-height:1.65; }
+  .alert strong { color:var(--teal); }
+
+  /* SIMULATOR */
+  .sim-grid { display:grid; gap:24px; grid-template-columns:1fr; margin-top:32px; }
+  @media(min-width:800px){ .sim-grid{grid-template-columns:1fr 1fr;} }
+  .signal-item {
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:16px; cursor:pointer; transition:all 0.2s; user-select:none;
+  }
+  .signal-item:hover { border-color:rgba(123,97,255,0.4); }
+  .signal-item.checked { background:rgba(123,97,255,0.05); border-color:var(--accent); }
+  .signal-row { display:flex; align-items:center; gap:12px; }
+  .checkbox {
+    width:20px; height:20px; border-radius:4px; border:1.5px solid #374151;
+    flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    transition:all 0.15s;
+  }
+  .signal-item.checked .checkbox { background:var(--accent); border-color:var(--accent); }
+  .checkmark { display:none; }
+  .signal-item.checked .checkmark { display:block; }
+  .signal-text { font-size:14px; font-weight:500; color:var(--text); flex:1; }
+  .signal-weight { font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700; color:var(--accent); }
+
+  /* SCORE CARD */
+  .score-card {
+    background:var(--surface); border:1px solid var(--border); border-radius:20px;
+    padding:24px; position:sticky; top:90px;
+  }
+  .score-card h3 { font-family:'Montserrat',sans-serif; font-size:15px; font-weight:700; margin-bottom:4px; }
+  .score-card p { font-size:13px; color:var(--muted); }
+  .score-readout { margin-top:24px; border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .score-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .score-label-sm { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.2em; color:var(--muted); }
+  .score-number { font-family:'Montserrat',sans-serif; font-size:26px; font-weight:900; }
+  .score-denom { font-size:14px; color:var(--muted); }
+  .score-bar-track { height:6px; background:var(--border); border-radius:3px; overflow:hidden; margin-bottom:16px; }
+  .score-bar { height:6px; border-radius:3px; width:0%; transition:width 0.5s ease; }
+  .tier-badge { border-radius:999px; padding:4px 12px; font-size:12px; font-weight:600; display:inline-block; }
+  .tier-desc { font-size:13px; color:var(--mid); margin-left:12px; line-height:1.4; }
+  .tier-row { display:flex; align-items:flex-start; gap:0; margin-top:0; flex-wrap:wrap; gap:8px; align-items:center; }
+  .score-active-signals { margin-top:20px; border-top:1px solid var(--border); padding-top:16px; }
+  .score-active-label { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.2em; color:var(--muted); margin-bottom:8px; }
+  .active-signal-row { font-size:13px; color:var(--mid); padding:3px 0; }
+  .active-signal-row span { color:var(--accent); margin-right:6px; }
+  .no-signals { font-size:13px; color:#374151; font-style:italic; }
+  .coaching-ready-note {
+    margin-top:16px; border-radius:10px; border:1px solid rgba(0,194,168,0.3);
+    background:rgba(0,194,168,0.06); padding:14px;
+    font-size:13px; color:var(--teal); font-weight:500;
+    display:none;
+  }
+
+  /* CALCULATOR */
+  .calc-card {
+    margin-top:32px; background:var(--surface); border:1px solid var(--border);
+    border-radius:20px; padding:32px;
+  }
+  .range-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .range-label { font-family:'Montserrat',sans-serif; font-size:13px; font-weight:600; color:var(--mid); }
+  .range-value { font-family:'Montserrat',sans-serif; font-size:22px; font-weight:900; color:var(--accent); }
+  input[type=range] {
+    -webkit-appearance:none; width:100%; height:6px;
+    border-radius:3px; background:var(--border); outline:none;
+    margin-bottom:8px;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance:none; width:22px; height:22px; border-radius:50%;
+    background:var(--accent); cursor:pointer;
+    box-shadow:0 0 16px rgba(123,97,255,0.5);
+  }
+  .range-ticks { display:flex; justify-content:space-between; font-size:11px; color:#374151; font-family:'Montserrat',sans-serif; margin-bottom:32px; }
+  .calc-results { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  @media(max-width:600px){ .calc-results{grid-template-columns:1fr;} }
+  .calc-tile {
+    background:var(--bg); border-radius:12px; padding:20px; text-align:center;
+  }
+  .calc-tile.highlight { background:rgba(123,97,255,0.07); border:1px solid rgba(123,97,255,0.3); }
+  .calc-tile-label { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.15em; color:var(--muted); margin-bottom:8px; }
+  .calc-tile.highlight .calc-tile-label { color:var(--accent); }
+  .calc-tile-value { font-family:'Montserrat',sans-serif; font-size:clamp(22px,4vw,32px); font-weight:900; color:var(--text); }
+  .calc-tile.highlight .calc-tile-value { color:var(--accent); }
+  .calc-tile-sub { font-size:11px; color:#4B5563; margin-top:4px; }
+  .calc-note {
+    margin-top:24px; border-radius:12px; border:1px solid rgba(0,194,168,0.2);
+    background:rgba(0,194,168,0.05); padding:16px;
+    font-size:13px; color:var(--mid); line-height:1.65;
+  }
+  .calc-note strong { color:var(--teal); }
+
+  /* PIPELINE */
+  .pipeline-grid { display:grid; gap:32px; margin-top:32px; }
+  @media(min-width:800px){ .pipeline-grid { grid-template-columns:1fr 1fr; } }
+  .pipeline-step { display:flex; gap:16px; margin-bottom:0; }
+  .step-icon-col { display:flex; flex-direction:column; align-items:center; }
+  .step-icon {
+    width:44px; height:44px; border-radius:50%; flex-shrink:0;
+    background:rgba(123,97,255,0.12); border:1px solid rgba(123,97,255,0.25);
+    display:flex; align-items:center; justify-content:center; font-size:20px;
+  }
+  .step-line { flex:1; width:1px; background:linear-gradient(to bottom, rgba(123,97,255,0.25), transparent); margin-top:8px; }
+  .step-body { padding-bottom:32px; }
+  .step-label { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.2em; color:var(--accent); margin-bottom:4px; }
+  .step-title { font-family:'Montserrat',sans-serif; font-size:15px; font-weight:700; color:var(--text); margin-bottom:6px; }
+  .step-desc { font-size:13px; color:var(--mid); line-height:1.7; }
+
+  /* REPLACE CARD */
+  .replace-card {
+    background:var(--surface); border:1px solid var(--border); border-radius:20px;
+    padding:24px;
+  }
+  .replace-card h3 { font-family:'Montserrat',sans-serif; font-size:15px; font-weight:700; margin-bottom:16px; }
+  .replace-row { background:var(--bg); border-radius:10px; padding:12px; margin-bottom:10px; }
+  .replace-before { font-size:12px; color:#4B5563; text-decoration:line-through; margin-bottom:4px; }
+  .replace-after { font-size:13px; font-weight:500; color:var(--teal); }
+  .tools-note {
+    margin-top:20px; background:rgba(123,97,255,0.07); border:1px solid rgba(123,97,255,0.25);
+    border-radius:12px; padding:16px; text-align:center;
+  }
+  .tools-note-label { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.2em; color:var(--accent); margin-bottom:8px; }
+  .tools-note p { font-size:13px; color:var(--mid); line-height:1.65; }
+
+  /* CTA SECTION */
+  .cta-card {
+    border-radius:20px; border:1px solid rgba(123,97,255,0.3);
+    background:linear-gradient(135deg, rgba(123,97,255,0.06), rgba(0,194,168,0.04));
+    padding:48px 32px; text-align:center;
+  }
+  .cta-label { font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.2em; color:var(--accent); margin-bottom:12px; }
+  .cta-card h2 { font-family:'Montserrat',sans-serif; font-size:clamp(22px,4vw,30px); font-weight:800; margin-bottom:16px; }
+  .cta-card .lead { margin:0 auto 32px; max-width:520px; }
+  .cta-email { font-size:12px; color:#374151; margin-top:16px; }
+
+  /* FOOTER */
+  footer { border-top:1px solid var(--border); padding:32px 24px; text-align:center; }
+  footer p { font-size:12px; color:#374151; margin-bottom:4px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <div class="pulse"></div>
+      <span class="nav-label">Built for The Business Lounge</span>
+    </div>
+    <a href="mailto:jabulani@agenticsolutions.com" class="nav-cta">Let&rsquo;s Talk</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero fade-in">
+    <div class="hero-badge">
+      <span class="hero-badge-sub">Custom-built for</span>
+      <span class="hero-badge-name">Kim Jimenez &nbsp;·&nbsp; The Business Lounge</span>
+    </div>
+    <h1>Your next <span class="accent-num">$2.7M</span><br>is already in TBL.</h1>
+    <p class="hero-lead">You have 30,000 members. 30 of them get into your coaching this year. This tool shows what happens when you bridge that gap — without adding hours to your week.</p>
+    <div class="hero-ctas">
+      <a href="#gap" class="btn-primary">See the Gap &nbsp;→</a>
+      <a href="#calculator" class="btn-secondary">Run the Numbers</a>
+    </div>
+  </section>
+
+  <!-- THE GAP -->
+  <section id="gap">
+    <div class="fade-in">
+      <div class="section-label">The Gap</div>
+      <h2>The numbers tell the story.</h2>
+      <p class="lead">You&rsquo;ve built one of the most active online business communities on the internet. The math underneath it is hiding a conversation you haven&rsquo;t had yet.</p>
+    </div>
+    <div class="stats-grid" style="margin-top:32px;">
+      <div class="stat-card fade-in" style="transition-delay:0.1s">
+        <div class="stat-label">TBL Community</div>
+        <div class="stat-value" id="counter-members">0</div>
+        <div class="stat-sub">members worldwide</div>
+      </div>
+      <div class="stat-card accent-card fade-in" style="transition-delay:0.2s">
+        <div class="stat-label">Coaching Spots</div>
+        <div class="stat-value" id="counter-spots">0</div>
+        <div class="stat-sub">high-ticket clients/year</div>
+      </div>
+      <div class="stat-card fade-in" style="transition-delay:0.3s">
+        <div class="stat-label">Capture Rate</div>
+        <div class="stat-value amber">0.09%</div>
+        <div class="stat-sub">member → coaching journey</div>
+      </div>
+    </div>
+    <div class="alert fade-in" style="transition-delay:0.4s">
+      <p><strong>29,970 members</strong> finished this year without a clear path to your highest-touch offer. Not because they weren&rsquo;t ready — because there was no system to identify them, score them, or guide them there. That&rsquo;s the gap this tool is built to close.</p>
+    </div>
+  </section>
+
+  <!-- READINESS SIMULATOR -->
+  <section id="simulator">
+    <div class="fade-in">
+      <div class="section-label">Member Readiness Simulator</div>
+      <h2>Who&rsquo;s already ready for TBL+ coaching?</h2>
+      <p class="lead">Select the behavioral signals a member has shown. Watch their readiness score update live. This is what an intelligent member scoring system looks like — applied to your community.</p>
+    </div>
+    <div class="sim-grid">
+      <div id="signals-col">
+        <!-- Signals injected by JS -->
+      </div>
+      <div>
+        <div class="score-card fade-in" style="transition-delay:0.2s">
+          <h3>Member Profile Preview</h3>
+          <p>Select signals on the left to build this member&rsquo;s coaching readiness profile.</p>
+          <div class="score-readout">
+            <div class="score-header">
+              <span class="score-label-sm">Readiness Score</span>
+              <span class="score-number" id="score-num">0</span><span class="score-denom">/100</span>
+            </div>
+            <div class="score-bar-track">
+              <div class="score-bar" id="score-bar"></div>
+            </div>
+            <div class="tier-row">
+              <span class="tier-badge" id="tier-badge">Not Ready</span>
+              <span class="tier-desc" id="tier-desc">No signals selected yet.</span>
+            </div>
+          </div>
+          <div class="coaching-ready-note" id="coaching-ready-note">
+            ✓ This member would automatically enter the TBL+ nurture sequence — no manual review needed.
+          </div>
+          <div class="score-active-signals">
+            <div class="score-active-label">Signals activated</div>
+            <div id="active-signals-list"><p class="no-signals">No signals selected yet.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVENUE CALCULATOR -->
+  <section id="calculator">
+    <div class="fade-in">
+      <div class="section-label">Revenue Bridge Calculator</div>
+      <h2>What does 1% of 30,000 look like?</h2>
+      <p class="lead">Move the slider to model different conversion rates from TBL community to TBL+ coaching. No new audience. No new ads. Just the members already in the building.</p>
+    </div>
+    <div class="calc-card fade-in" style="transition-delay:0.1s">
+      <div class="range-row">
+        <label class="range-label">% of TBL members who reach TBL+ coaching</label>
+        <span class="range-value" id="pct-display">0.5%</span>
+      </div>
+      <input type="range" id="conv-slider" min="0.1" max="3" step="0.1" value="0.5">
+      <div class="range-ticks"><span>0.1%</span><span>1%</span><span>2%</span><span>3%</span></div>
+      <div class="calc-results">
+        <div class="calc-tile">
+          <div class="calc-tile-label">New Coaching Clients</div>
+          <div class="calc-tile-value" id="clients-num">150</div>
+        </div>
+        <div class="calc-tile highlight">
+          <div class="calc-tile-label">Incremental Revenue</div>
+          <div class="calc-tile-value" id="revenue-num">$2.7M</div>
+        </div>
+        <div class="calc-tile">
+          <div class="calc-tile-label">Based On Avg Price</div>
+          <div class="calc-tile-value">$18K</div>
+          <div class="calc-tile-sub">per TBL+ client</div>
+        </div>
+      </div>
+      <div class="calc-note">
+        <strong>Current reality:</strong> 30 coaching clients / 30,000 members = 0.09%. Slide to 0.5% and you&rsquo;re looking at an additional <strong style="color:white">$2.7M/year</strong> from the audience you already own — with no new content, no new ads, and no new offers.
+      </div>
+    </div>
+  </section>
+
+  <!-- THE BRIDGE -->
+  <section id="pipeline">
+    <div class="fade-in">
+      <div class="section-label">The Automation Blueprint</div>
+      <h2>What the bridge looks like.</h2>
+      <p class="lead">A member ascension system running quietly in the background — identifying, qualifying, and nurturing the right TBL members toward coaching, automatically.</p>
+    </div>
+    <div class="pipeline-grid">
+      <div id="steps-col">
+        <!-- Steps injected by JS -->
+      </div>
+      <div>
+        <div class="replace-card fade-in" style="transition-delay:0.3s">
+          <h3>What this replaces</h3>
+          <div class="replace-row">
+            <div class="replace-before">Manual launch emails</div>
+            <div class="replace-after">→ Triggered sequences fire on readiness signals</div>
+          </div>
+          <div class="replace-row">
+            <div class="replace-before">Kim + Belle reviewing leads</div>
+            <div class="replace-after">→ Pre-scored applicants only — no cold outreach</div>
+          </div>
+          <div class="replace-row">
+            <div class="replace-before">2x/year coaching enrollment</div>
+            <div class="replace-after">→ Rolling pipeline — qualified applicants always in queue</div>
+          </div>
+          <div class="replace-row">
+            <div class="replace-before">Community management bottleneck</div>
+            <div class="replace-after">→ Engagement scoring runs in background — no extra hours</div>
+          </div>
+          <div class="replace-row">
+            <div class="replace-before">Fragmented Notion + GHL ops</div>
+            <div class="replace-after">→ Unified intelligence layer connecting what you already use</div>
+          </div>
+          <div class="tools-note" style="margin-top:20px;">
+            <div class="tools-note-label">Built around your existing tools</div>
+            <p>GoHighLevel · Notion · Your membership platform · Your email list. Nothing new to learn. Just the intelligence layer connecting what you already have.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="cta-card fade-in">
+      <div class="cta-label">Ready to see it in your numbers?</div>
+      <h2>Let&rsquo;s run your actual member data.</h2>
+      <p class="lead">This tool uses estimated averages. A 30-minute conversation using your real numbers — actual member engagement, your actual pricing — gives you a specific, calculable opportunity. No pitch deck. No obligation.</p>
+      <div class="hero-ctas">
+        <a href="mailto:jabulani@agenticsolutions.com?subject=TBL%20Member%20Ascension%20%E2%80%94%20Let%27s%20Talk" class="btn-primary">Book 30 Min with Jabulani &nbsp;→</a>
+      </div>
+      <p class="cta-email">jabulani@agenticsolutions.com &nbsp;·&nbsp; Agentic Solutions</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>This tool was built exclusively for Kim Jimenez and The Business Lounge. Not for distribution.</p>
+  <p>© 2026 Agentic Solutions</p>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const SIGNALS = [
+  { id:'videos',    label:'Has watched 20+ TBL training videos',           weight:22, detail:'Deep content consumption signals intent, not just curiosity.' },
+  { id:'community', label:'Active in TBL community (3+ posts/month)',       weight:20, detail:'Community participation = they\'re applying what they learn.' },
+  { id:'email',     label:'Opens 60%+ of emails (last 90 days)',            weight:18, detail:'High open rate = they trust Kim and are still in motion.' },
+  { id:'tenure',    label:'Has been a member for 6+ months',               weight:15, detail:'Tenure filters out browsers — they\'re committed to the journey.' },
+  { id:'events',    label:'Attended a live workshop or Q&A',               weight:15, detail:'Live attendance signals ambition — they want to be in the room.' },
+  { id:'referral',  label:'Has referred another member',                   weight:10, detail:'Referrers are advocates. Advocates are your best coaching clients.' },
+];
+
+const STEPS = [
+  { icon:'📊', step:'Step 01', title:'Behavioral Signal Collection',     desc:'Your existing tools — GoHighLevel, your membership platform, email — already generate the data. The system reads it continuously: video completions, community posts, email engagement, live attendance.' },
+  { icon:'🎯', step:'Step 02', title:'Automated Member Scoring',         desc:'Each member receives a real-time readiness score based on their signals. No manual review. Scores update automatically as behavior changes. Cold members don\'t interrupt your team\'s time.' },
+  { icon:'⚡', step:'Step 03', title:'Trigger-Based Outreach Sequences', desc:'When a member crosses the readiness threshold, a personalized nurture sequence fires — in your voice, through your existing email and GHL setup. Not a blast. A targeted, timed conversation starter.' },
+  { icon:'📋', step:'Step 04', title:'Qualified Coaching Pipeline',      desc:'Only high-readiness members reach the coaching application. You see a pre-qualified list, not a crowd. Discovery calls become confirmations, not screenings.' },
+  { icon:'🔄', step:'Step 05', title:'Continuous Loop — No Setup Required', desc:'The system updates itself as members progress. New members enter the pipeline automatically. Graduated clients move to alumni reactivation. You stay in the coaching seat.' },
+];
+
+// ── SIGNALS RENDER ────────────────────────────────────────────────────────────
+const checkedState = {};
+const signalsCol = document.getElementById('signals-col');
+
+SIGNALS.forEach((s, i) => {
+  checkedState[s.id] = false;
+  const item = document.createElement('div');
+  item.className = 'signal-item fade-in';
+  item.style.transitionDelay = (i * 0.06) + 's';
+  item.style.marginBottom = '10px';
+  item.innerHTML = `
+    <div class="signal-row">
+      <div class="checkbox" id="cb-${s.id}">
+        <svg class="checkmark" width="10" height="8" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="signal-text">${s.label}</span>
+      <span class="signal-weight">+${s.weight}</span>
+    </div>
+    <div id="detail-${s.id}" style="font-size:12px;color:var(--muted);max-height:0;overflow:hidden;transition:max-height 0.3s ease;padding-left:32px;"></div>
+  `;
+  item.addEventListener('click', () => {
+    checkedState[s.id] = !checkedState[s.id];
+    item.classList.toggle('checked', checkedState[s.id]);
+    updateScore();
+  });
+  item.addEventListener('mouseenter', () => {
+    const d = document.getElementById('detail-'+s.id);
+    d.textContent = s.detail;
+    d.style.maxHeight = '40px';
+    d.style.marginTop = '6px';
+  });
+  item.addEventListener('mouseleave', () => {
+    const d = document.getElementById('detail-'+s.id);
+    d.style.maxHeight = '0';
+    d.style.marginTop = '0';
+  });
+  signalsCol.appendChild(item);
+});
+
+// ── SCORE UPDATE ──────────────────────────────────────────────────────────────
+function updateScore() {
+  const score = SIGNALS.reduce((acc, s) => acc + (checkedState[s.id] ? s.weight : 0), 0);
+  const numEl = document.getElementById('score-num');
+  const barEl = document.getElementById('score-bar');
+  const badgeEl = document.getElementById('tier-badge');
+  const descEl = document.getElementById('tier-desc');
+  const readyNote = document.getElementById('coaching-ready-note');
+  const activeList = document.getElementById('active-signals-list');
+
+  numEl.textContent = score;
+
+  let color = '#6B7280', tier = 'Not Ready', desc = 'This member is still in the discovery phase.';
+  if (score >= 80) {
+    color = '#00C2A8'; tier = 'Coaching Ready';
+    desc = 'This member is primed for TBL+ outreach. High conversion probability.';
+    readyNote.style.display = 'block';
+  } else if (score >= 55) {
+    color = '#7B61FF'; tier = 'Warm — Nurture';
+    desc = 'Send them a targeted sequence. A nudge could push them over.';
+    readyNote.style.display = 'none';
+  } else if (score >= 30) {
+    color = '#F59E0B'; tier = 'Developing';
+    desc = 'They need more engagement before a coaching offer lands well.';
+    readyNote.style.display = 'none';
+  } else {
+    readyNote.style.display = 'none';
+  }
+
+  barEl.style.width = score + '%';
+  barEl.style.background = color;
+  numEl.style.color = color;
+  badgeEl.textContent = tier;
+  badgeEl.style.background = color + '22';
+  badgeEl.style.color = color;
+  badgeEl.style.border = '1px solid ' + color + '44';
+  descEl.textContent = desc;
+
+  const activeItems = SIGNALS.filter(s => checkedState[s.id]);
+  if (activeItems.length === 0) {
+    activeList.innerHTML = '<p class="no-signals">No signals selected yet.</p>';
+  } else {
+    activeList.innerHTML = activeItems.map(s =>
+      `<div class="active-signal-row"><span>→</span>${s.label}</div>`
+    ).join('');
+  }
+}
+updateScore();
+
+// ── PIPELINE STEPS RENDER ─────────────────────────────────────────────────────
+const stepsCol = document.getElementById('steps-col');
+STEPS.forEach((s, i) => {
+  const div = document.createElement('div');
+  div.className = 'pipeline-step fade-in';
+  div.style.transitionDelay = (i * 0.1) + 's';
+  div.innerHTML = `
+    <div class="step-icon-col">
+      <div class="step-icon">${s.icon}</div>
+      ${i < STEPS.length - 1 ? '<div class="step-line"></div>' : ''}
+    </div>
+    <div class="step-body">
+      <div class="step-label">${s.step}</div>
+      <div class="step-title">${s.title}</div>
+      <p class="step-desc">${s.desc}</p>
+    </div>
+  `;
+  stepsCol.appendChild(div);
+});
+
+// ── COUNTER ANIMATION ─────────────────────────────────────────────────────────
+function animateCounter(el, target, duration) {
+  let start = 0;
+  const increment = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += increment;
+    if (start >= target) { el.textContent = target.toLocaleString(); clearInterval(timer); }
+    else { el.textContent = Math.floor(start).toLocaleString(); }
+  }, 16);
+}
+
+// ── REVENUE CALCULATOR ────────────────────────────────────────────────────────
+const slider = document.getElementById('conv-slider');
+const pctDisplay = document.getElementById('pct-display');
+const clientsNum = document.getElementById('clients-num');
+const revenueNum = document.getElementById('revenue-num');
+
+function formatRevenue(n) {
+  if (n >= 1000000) return '$' + (n / 1000000).toFixed(1) + 'M';
+  return '$' + Math.round(n / 1000) + 'K';
+}
+function updateCalc() {
+  const pct = parseFloat(slider.value);
+  pctDisplay.textContent = pct.toFixed(1) + '%';
+  const clients = Math.round(30000 * pct / 100);
+  clientsNum.textContent = clients.toLocaleString();
+  revenueNum.textContent = formatRevenue(clients * 18000);
+}
+slider.addEventListener('input', updateCalc);
+updateCalc();
+
+// ── INTERSECTION OBSERVER (FADE IN + COUNTERS) ────────────────────────────────
+let countersTriggered = false;
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      if (!countersTriggered && entry.target.closest('#gap')) {
+        countersTriggered = true;
+        setTimeout(() => {
+          animateCounter(document.getElementById('counter-members'), 30000, 2000);
+          animateCounter(document.getElementById('counter-spots'), 30, 1200);
+        }, 300);
+      }
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '-60px' });
+
+document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
